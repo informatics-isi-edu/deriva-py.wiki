@@ -56,9 +56,15 @@ Describe select function.
 
 Describe aliases
 
-# Path Navigation
+# Identifying Entities with Group Expressions
 
-ERMRest provides a method for identifying a specific set of entity by specifying that path from entity to entity. In many cases, ERMRest can figure out the relationship by model introspection and no additional information is required beyond the order to go from entity to entity.  ERMRest also lets you steer the navigation through the ER model, by telling it which relationship, or instances of a relationship to follow.
+An ERMRest group expression allows you to identify a set of entities by enumerating a set of entity types and the desired relationships between those entities.  The resulting entity set is constructed by specifying the desired attributes from each entity.  
+
+A group expression behaves like a FROM clause in a SQL statement combined with a DISTINCT ON.
+
+# Identifying Entities With Path Expressions 
+
+ERMRest provides a method for identifying a specific set of entity by specifying that path from entity to entity. In many cases, ERMRest can figure out the relationship by model introspection and no additional information is required beyond the order to go from entity to entity.  ERMRest also lets you steer the navigation through the ER model, by telling it which relationship, or instances of a relationship to follow. In many instances a path expression can be a simpler and more intuitive way of navigating through a model to identify the desired entities then using a group expression.
 
 Describe the idea of navigating an ERMRest path here.  .next()/.link()
 
