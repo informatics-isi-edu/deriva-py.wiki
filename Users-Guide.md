@@ -32,7 +32,7 @@ Finally, an ERMRest model defines a set of relationships. Relationships in ERMRe
 
 Unlike SQL database queries, an ERMRest query always returns an Entity Set.  There are never duplicates.  In any ERMRest request, there are a set of entity attributes that are used to uniquely identify the the instance of the entity.  Often, these will be just the attributes used to define the entity in the schema, in which case the entity is already unique.  However, in cases where you may be altering the attributes to be used,  this can has some unexpected consequences if one is not careful:
 * If you return a subset attributes (i.e. project), ERMRest will use the remaining identifying attributes to create a set and will not include multiple copies of the same attribute values. So if I have A,B,1 and A,B,2 and only use the first two columns, ERMRest will return a single entity: A,B.
-* If you add an attribute to an entity, and you have more then one value (e.g. A,B,1 and A,B,2), ERMRest will turn this into a set based on the identifying attributes, and a selection of the _first_ value.  So for this example, ERMRest may return A,B,1 **OR** A,B,2, unless the result is explicitly sorted.
+* If you add an attribute to an entity as part of a query, and you have more then one value (e.g. A,B,1 and A,B,2), ERMRest will turn this into a set based on the identifying attributes, and a selection of the _first_ value of the remaining attributes.  So for this example, ERMRest may return A,B,1 **OR** A,B,2, unless the result is explicitly sorted.
 
 We note that the behavior of ERMRest is the same as in SQL if every SELECT statement always included a **DISTINCT ON** expression.
 
