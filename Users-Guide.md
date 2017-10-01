@@ -38,6 +38,13 @@ We note that the behavior of ERMRest is the same as in SQL if every SELECT state
 
 # API Functions
 
+We will now describe the Deriva-py interface to ERMrest in detail.  However, the following high-level summary will be useful:
+1. Always expect a set.  In cases where the project part of the interface converts multiple valued attributes into single values, be careful as you will get arbitrary values.
+2. We have two ways to specify set of what: __path expressions__ and __group expressions__.  In a path expression, it is always a set of the last thing in the path (or the subset of the attributes of the last thing in the path).  In a group expression, the set is determined by the attributes listed.
+3. You construct path expressions using .link() operators, you construct groups using .join(), you are not allowed to mix the two.
+4. In both cases, you can steer the relationships by using an optional `ON=` parameter.  In both cases, you can name the entity using the optional `AS=` parameter.
+
+
 ## Connecting to an ERMRest Server
 
 
