@@ -1,1 +1,24 @@
+Deriva-py provides a streamlined interface to ERMRest, which is the Deriva data catalog.  Underneath the covers, ERMRest is a RESTful web service with a rich, resource focused API.  Deriva-py provides access to that interface via python.
+
+The deriva-py interface has been designed to enable navigation through interlinked entity/relation (ER) models, with the ability to retrieve and update both entities and relations. The library also contains features to explore the underlying data model, and has been designed to integrate with command completion in the python user interface to facilitate interactive exploration of a Derviva data model.
+
+# Assets and the ERMrest Entity/Relation Model
+
+Deriva is build around the idea that an investigation will consist of many different types of _data assets_ that may have complex relationships between one another.  For example, in a gene expression experiment, we might have multiple tissue samples from an organism with a specific genetic sequence, each with histology (i.e. image) data.  We might take multiple pieces of tissue from each sample, run multiple RNA-Sequence experiments on each (known as replicates), and then do analysis on each of those to determine expression levels for a set of genes.  So in addition to having the RNA-Seq, Imagining, Sequence, and expression data, we need to know how all of these data files, which we call _assets_ are related to one another.  In Dervia, we can represent these connections using an Entity/Relation (ER) model in which an entity such as an **Experiment** is related to other entities, such as RNA-Seq-Run, or assets, such as an image file.
+
+In Deriva, we refer to the ER model that describes the connections as a data model. Data models are stored in a web service called ERMRest. Within ERMRest, each entity and relation is a web _resource_ and we can create, query, update, or delete elements of the data model, or specific entities or relations within that model via web operations.
+
+A frequent need is to find a set of entities that are related to a known entity.  For example, we may want to find all of the RNA-Seq files that are associated with a specific experiment, which would require we find all of the RNA-Seq runs, and for each of these, find all of the replicates, and for each replicate, all of the RNA-Seq files.  Alternatively, for a given RNA-Seq file, we might want to find the images that we have for the sample in which the RNA came from.  One of the powerful features of ERMRest is that it can introspect the data model and in many cases, locate the desired entities by simply specifying the _path_ through the model, e.g. 
+    `RNA-Seq-File -> RNA-Seq-Replicate -> RNA-Seq-Run->Experiment -> Images`
+
+## ERMRest Resources
+
+All data is ERMRest is organized into a four level hierarchy.  At the top is a **catalogs** which is a container that holds all other data.  An ERMRest server may house multiple catalogs.  Each catalog is identified by a catalog number, which is an integer.
+
+Each catalog can contain one or more **schema**. The schema describes a ER model.  Schema are namespaces and don't have to be self contained.  A relation can refer to entities in two different schema.
+
+Within a schema, we can define one or more entities.  
+
+
 # Entity Sets
+
