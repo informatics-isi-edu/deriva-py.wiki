@@ -40,12 +40,21 @@ We note that the behavior of ERMRest is the same as in SQL if every SELECT state
 
 ## Connecting to an ERMRest Server
 
-# Selecting Entity Attributes
 
-Describe select function
+## Selecting Entity Attributes
+
+Describe select function.
+
+## Aliasing
+
+Describe aliases
 
 # Path Navigation
 
-Describe the idea of navigating an ERMRest path here.
+ERMRest provides a method for identifying a specific set of entity by specifying that path from entity to entity. In many cases, ERMRest can figure out the relationship by model introspection and no additional information is required beyond the order to go from entity to entity.  ERMRest also lets you steer the navigation through the ER model, by telling it which relationship, or instances of a relationship to follow.
 
+Describe the idea of navigating an ERMRest path here.  .next()/.link()
 
+In path based navigation, unlike a join, order counts!!
+The final select operation operates on the _last_ entity in the path.  In practice, this means that the entity set is created using the identifying attributes for the last entity in the path.  
+The final select can reference attributes from entities that appear along the path. If these only have a single value, then the results will be as expected.  However, if there are more than one value for these, it is important to remember that the set will be formed based on the attributes of the _last_ entity in the path and just one of the values of the other attributes will be used.  This can lead to unexpected results unless you construct your path carefully.
