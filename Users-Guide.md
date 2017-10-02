@@ -102,6 +102,12 @@ However, we might just want all the before measurements.  We can get this result
 
     Experiment.next(measurement, ON=(Experiment.before_measurement))
 
+In addition, we might want only the before measurements that are images.  For that we could write:
+
+    Experiment.next(measurement, ON=(Experiment.before_measurement and Measurement.type == 'image'))
+
+
+
 ## Connecting to an ERMRest Server
 
 ## Filter Expressions
