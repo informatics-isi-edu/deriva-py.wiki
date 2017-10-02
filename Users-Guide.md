@@ -40,27 +40,10 @@ We note that the behavior of ERMRest is the same as in SQL if every SELECT state
 
 The primary method for specifying an entity set ERMRest is to specify a path through the ER model, starting with an initial entity, and then specifying a subsequent sequence of entities that can be reached from the staring point by traversing a relationship in the model. In many cases, ERMRest can figure out the relationship by model introspection and no additional information is required beyond the sequence to go from entity to entity.  ERMRest also lets you steer the navigation through the ER model, by telling it which relationship, or by specifying a subset of instances of a specific relationship to follow. 
 
-# API Functions
-
-UPDATE THIS WHEN WE FINALIZE FUNCTIONS
-
-We will now describe the Deriva-py interface to ERMrest in detail.  However, the following high-level summary will be useful:
-1. Always expect a set.  In cases where the project part of the interface converts multiple valued attributes into single values, be careful as you will get arbitrary values.
-2. We have two ways to specify set of what: __path expressions__ and __group expressions__.  In a path expression, it is always a set of the last thing in the path (or the subset of the attributes of the last thing in the path).  In a group expression, the set is determined by the attributes listed.
-3. You construct path expressions using .link() operators, you construct groups using .join(), you are not allowed to mix the two.
-4. In both cases, you can steer the relationships by using an optional `ON=` parameter.  In both cases, you can name the entity using the optional `AS=` parameter.
-
-
-## Connecting to an ERMRest Server
-
-## Selecting Entity Attributes
-
-Describe select function.
 
 ## Aliasing
 
 Describe aliases
-
 
 # Identifying Entities With Path Expressions 
 
@@ -77,3 +60,24 @@ Describe the idea of navigating an ERMRest path here.  .next()/.link()
 The final type of ERMRest query is called an `attributegroup` query. Unlike a 'attribute' query, which always uses the attributes of the last specified entity to determine set membership, a `attributegroup` query allows one to specify attributes from different entities to be use to determine set membership.  So if we had `A->B->select(A.foo,B.bar)` we would return a set with one row for each unique value of A.foo, while `A->B->group(A.foo,B.bar)->select(A.foo,B.bar)` will return a set in with one row for each unique value of `A.foo,B.bar`
 
 A attributegroup expression behaves much like a FROM clause in a SQL statement combined with a DISTINCT ON in the SELECT clause.
+
+# API Functions
+
+UPDATE THIS WHEN WE FINALIZE FUNCTIONS
+
+We will now describe the Deriva-py interface to ERMrest in detail.  However, the following high-level summary will be useful:
+1. Always expect a set.  In cases where the project part of the interface converts multiple valued attributes into single values, be careful as you will get arbitrary values.
+2. We have two ways to specify set of what: __path expressions__ and __group expressions__.  In a path expression, it is always a set of the last thing in the path (or the subset of the attributes of the last thing in the path).  In a group expression, the set is determined by the attributes listed.
+3. You construct path expressions using .link() operators, you construct groups using .join(), you are not allowed to mix the two.
+4. In both cases, you can steer the relationships by using an optional `ON=` parameter.  In both cases, you can name the entity using the optional `AS=` parameter.
+
+### Generating a query
+    .next(AS=alias-name, ON=filter) # As and ON are optional.
+    .select(group=column-list|entity-alias, column-list)  # If group is omitted, generate an attribute query.
+    .as(alias-name)
+
+## Connecting to an ERMRest Server
+
+## Selecting Entity Attributes
+
+Describe select function.
