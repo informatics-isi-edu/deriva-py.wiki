@@ -42,6 +42,8 @@ The primary method for specifying an entity set ERMRest is to specify a path thr
 
 # API Functions
 
+UPDATE THIS WHEN WE FINALIZE FUNCTIONS
+
 We will now describe the Deriva-py interface to ERMrest in detail.  However, the following high-level summary will be useful:
 1. Always expect a set.  In cases where the project part of the interface converts multiple valued attributes into single values, be careful as you will get arbitrary values.
 2. We have two ways to specify set of what: __path expressions__ and __group expressions__.  In a path expression, it is always a set of the last thing in the path (or the subset of the attributes of the last thing in the path).  In a group expression, the set is determined by the attributes listed.
@@ -64,14 +66,14 @@ Describe aliases
 
 The simplest form of ERMRest query is one in which the final entity set in a path expression is returned.  This is called an _entity_ query.
 
-Another common requirement is to return an entity set that contains a subset of attributes in the final entity in a path.  This is called an _attribute_ query and is indicated by a 'select' member that lists a subset of the attributes of the final entity.  In this case, an attribute set is formed from the specified attributes, removing any duplicates.
+Another common requirement is to return an entity set that contains a subset of attributes in the final entity in a path.  This is called an _attribute_ query and is indicated by a 'select' member that lists a subset of the attributes of the final entity.  In this case, an entity set is formed from the specified attributes, removing any duplicates.
 
-The final select can reference attributes from entities that appear along the path. If these only have a single value, then the results will be as expected.  However, if there are more than one value for these, it is important to remember that the set will be formed based on the attributes of the _last_ entity in the path and just one of the values of the other attributes will be used.  This can lead to unexpected results unless you construct your path carefully.
+The final select can also include attributes from entities that appear along the path. It is important to remember that the set will be formed based on the attributes of the _last_ entity in the path and just one of the values of the other attributes will be used.  The number of elements in the entity set will be determined only by the number of unique combination of values for attributes in the last entity in the path. This can lead to unexpected results unless you construct your path carefully. 
 
 Describe the idea of navigating an ERMRest path here.  .next()/.link()
 
 # Identifying Entities with Group Expressions
 
-The final type of ERMRest query is called an `attributegroup` query. Unlike a 'attribute' query, which always uses the attributes of the last specified entity to determine set membership, a `attributegroup` query allows one to specify attributes from different entities to be use to determine set membership.  So if we had A->B->select(A.foo,B.bar) we would return a set with one row for each unique value of A.foo, while A->B->group(A.foo,B.bar)->select(A.foo,B.bar) will return a set in with one row for each unique value of `A.foo,B.bar`
+The final type of ERMRest query is called an `attributegroup` query. Unlike a 'attribute' query, which always uses the attributes of the last specified entity to determine set membership, a `attributegroup` query allows one to specify attributes from different entities to be use to determine set membership.  So if we had `A->B->select(A.foo,B.bar)` we would return a set with one row for each unique value of A.foo, while `A->B->group(A.foo,B.bar)->select(A.foo,B.bar)` will return a set in with one row for each unique value of `A.foo,B.bar`
 
-A group expression behaves much like a FROM clause in a SQL statement combined with a DISTINCT ON in the SELECT clause.
+A attributegroup expression behaves much like a FROM clause in a SQL statement combined with a DISTINCT ON in the SELECT clause.
