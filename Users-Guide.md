@@ -91,6 +91,16 @@ We will now describe the Deriva-py interface to ERMrest in detail.  However, the
     # Any attributes specified by the group parameter are included in the entity set along with any additional values in the column-list
     .select(group=column-list|entity-alias, column-list) 
 
+### Filter Expressions
+When evaluating a path expression, ERMRest introspects the schema and uses build in heuristics to navigate through the model.  Lets consider an experiment that has two measurement measurements which we will call _before_ and _after_.  Each measurement has an attribute that indicates which it is.
+
+If we wanted to collect up all of the measurement data for all experiments we could write
+
+    Experiment.next(measurement)
+
+However, we might just want all the before measurements.  We can get this result by using a _filter_ expression to tell ERMRest to restrict the entity set:
+
+    Experiment.next(measurement, ON=)
 
 ## Connecting to an ERMRest Server
 
