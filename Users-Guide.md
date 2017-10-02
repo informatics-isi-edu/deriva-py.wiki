@@ -72,9 +72,22 @@ We will now describe the Deriva-py interface to ERMrest in detail.  However, the
 4. In both cases, you can steer the relationships by using an optional `ON=` parameter.  In both cases, you can name the entity using the optional `AS=` parameter.
 
 ### Generating a query
-    .next(AS=alias-name, ON=filter) # As and ON are optional.
-    .select(group=column-list|entity-alias, column-list)  # If group is omitted, generate an attribute query.
+
+    # Create an alias for the entity
     .as(alias-name)
+
+    # Append an entity to the current path. 
+    # Optional AS parameter creates a alias for the resulting entity set.
+    # Optional ON parameter specifies a filter to specify/restrict the relationship to be used.
+    .next(AS=alias-name, ON=filter, EntityAlias) 
+
+    # Specify columns (project) for the path.
+    # If no group parameter is specified, the last entity in the path is used to create the set.
+    # If a group parameter with a table alias is specified, that entityset is used to create the group.
+    # If the group parameter is a column list, those attributes are used to define the set.
+    # Any attributes specified by the group parameter are included in the entity set along with any additional values in the column-list
+    .select(group=column-list|entity-alias, column-list)  # If group is omitted, generate an attribute query.
+
 
 ## Connecting to an ERMRest Server
 
