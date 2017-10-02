@@ -73,7 +73,7 @@ We will now describe the Deriva-py interface to ERMrest in detail.  However, the
 3. You construct path expressions using .link() operators, you construct groups using .join(), you are not allowed to mix the two.
 4. In both cases, you can steer the relationships by using an optional `ON=` parameter.  In both cases, you can name the entity using the optional `AS=` parameter.
 
-### Generating a query
+## Generating a query
 
     # Create an alias for the entity
     .as(alias-name)
@@ -93,6 +93,5 @@ We will now describe the Deriva-py interface to ERMrest in detail.  However, the
 
 ## Connecting to an ERMRest Server
 
-## Selecting Entity Attributes
+## Filter Expressions
 
-Describe select function.
