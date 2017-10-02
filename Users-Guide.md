@@ -1,6 +1,6 @@
 DERIVA-py provides a streamlined interface to ERMRest, which is the DERIVA asset catalog.  Underneath the covers, ERMRest is a RESTful web service with a rich, resource focused API.  DERIVA-py provides access to that interface via python.
 
-The deriva-py interface has been designed to enable navigation through interlinked entity/relationship (ER) models, with the ability to retrieve and update both entities and relationships. The library also contains features to explore the underlying data model, and has been designed to integrate with command completion in the python user interface to facilitate interactive exploration of a DERIVA data model.
+The deriva-py interface has been designed to integrate DERIVA into the Python ecosystem, for example to integrate with PANDAs, CVS tools and to enable navigation through interlinked entity/relationship (ER) models, with the ability to retrieve and update both entities and relationships. The library also contains features to explore the underlying data model, and has been designed to integrate with command completion in the Python user interface to facilitate interactive exploration of a DERIVA data model.
 
 The ERMRest web services API is rich and has support for many different features. Deriva-pi was created to streamline access to the most commonly used of these features.  In the case that a feature is not directly exported into deriva-py, the needed function can always be accessed through deriva-py by providing the underlying ERMRest resource specification.
 
