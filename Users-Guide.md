@@ -1,12 +1,12 @@
-Deriva-py provides a streamlined interface to ERMRest, which is the Deriva data catalog.  Underneath the covers, ERMRest is a RESTful web service with a rich, resource focused API.  Deriva-py provides access to that interface via python.
+DERIVA-py provides a streamlined interface to ERMRest, which is the DERIVA asset catalog.  Underneath the covers, ERMRest is a RESTful web service with a rich, resource focused API.  DERIVA-py provides access to that interface via python.
 
-The deriva-py interface has been designed to enable navigation through interlinked entity/relationship (ER) models, with the ability to retrieve and update both entities and relations. The library also contains features to explore the underlying data model, and has been designed to integrate with command completion in the python user interface to facilitate interactive exploration of a Derviva data model.
+The deriva-py interface has been designed to enable navigation through interlinked entity/relationship (ER) models, with the ability to retrieve and update both entities and relationships. The library also contains features to explore the underlying data model, and has been designed to integrate with command completion in the python user interface to facilitate interactive exploration of a DERIVA data model.
 
 # Assets and the ERMrest Entity/Relation Model
 
-Deriva is build around the idea that an investigation will consist of many different types of _data assets_ that may have complex relationships between one another.  For example, in a gene expression experiment, we might have multiple tissue samples from an organism with a specific genetic sequence, each with histology (i.e. image) data.  We might take multiple pieces of tissue from each sample, run multiple RNA-Sequence experiments on each (known as replicates), and then do analysis on each of those to determine expression levels for a set of genes.  So in addition to having the RNA-Seq, Imagining, Sequence, and expression data, we need to know how all of these data files, which we call _assets_ are related to one another.  In Dervia, we can represent these connections using an Entity/Relationship (ER) model in which an entity such as an **Experiment** is related to other entities, such as RNA-Seq-Run, or assets, such as an image file.
+DErIVA is build around the idea that an investigation will consist of many different types of _data assets_ that may have complex relationships between one another.  For example, in a gene expression experiment, we might have multiple tissue samples from an organism with a specific genetic sequence, each with histology (i.e. image) data.  We might take multiple pieces of tissue from each sample, run multiple RNA-Sequence experiments on each (known as replicates), and then do analysis on each of those to determine expression levels for a set of genes.  So in addition to having the RNA-Seq, Imagining, Sequence, and expression data, we need to know how all of these data files, which we call _assets_ are related to one another.  In Dervia, we can represent these connections using an Entity/Relationship (ER) model in which an entity such as an **Experiment** is related to other entities, such as RNA-Seq-Run, or assets, such as an image file.
 
-In Deriva, we refer to the ER model that describes the connections as a data model. Data models are stored in a web service called ERMRest. Within ERMRest, each entity and relation is a web _resource_ and we can create, query, update, or delete elements of the data model, or specific entities or relations within that model via web operations.
+In DERIVA, we refer to the ER model that describes the connections as a data model. Data models are stored in a web service called ERMRest. Within ERMRest, each entity and relation is a web _resource_ and we can create, query, update, or delete elements of the data model, or specific entities or relations within that model via web operations.
 
 A frequent need is to find a set of entities that are related to a known entity.  For example, we may want to find all of the RNA-Seq files that are associated with a specific experiment, which would require we find all of the RNA-Seq runs, and for each of these, find all of the replicates, and for each replicate, all of the RNA-Seq files.  Alternatively, for a given RNA-Seq file, we might want to find the images that we have for the sample in which the RNA came from.  One of the powerful features of ERMRest is that it can introspect the data model and in many cases, locate the desired entities by simply specifying the _path_ through the model, e.g. 
 
@@ -16,7 +16,7 @@ One powerful feature of ERMRest is that in can navigate though a relationship in
 
      Images ->Experiment->RNA-Seq-Run->RNA-Seq-Replicate->RNA-Seq-FIle
 
-works as well
+works as well.  
 
 ## ERMRest Resources
 
@@ -24,7 +24,7 @@ All data is ERMRest is organized into a four level hierarchy.  At the top is a *
 
 Each catalog can contain one or more **schema**. The schema describes a ER model.  Schema are namespaces and don't have to be self contained.  A relation can refer to entities in two different schema.
 
-Within a schema, we can define one or more entities by identifying the entities name, and the set of attributes that as associated with the entity.  An entity definition is like a table in a SQL database, with columns being the attributes.
+Within a schema, we can define one or more entities by identifying the entities name, and the set of attributes that as associated with the entity.  An entity definition is like a table in a SQL database, with columns being the attributes. We can refer to a specific entity within a schema using the notation `schema.entity`.
 
 Finally, an ERMRest model defines a set of relationships. Relationships in ERMRest are typically explicitly declared using __foreign_key__ declarations.  ERMRest uses these declarations to introspect the model and streamline navigation. 
 
@@ -35,6 +35,10 @@ Unlike SQL database queries, an ERMRest query always returns an Entity Set.  The
 * If you add an attribute to an entity as part of a query, and you have more then one value (e.g. A,B,1 and A,B,2), ERMRest will turn this into a set based on the identifying attributes, and a selection of the _first_ value of the remaining attributes.  So for this example, ERMRest may return A,B,1 **OR** A,B,2, unless the result is explicitly sorted.
 
 We note that the behavior of ERMRest is the same as in SQL if every SELECT statement always included a **DISTINCT ON** expression.
+
+## ERMRest Paths
+
+The primary method for specifying an entity set ERMRest is to specify a path through the ER model, starting with an initial entity, and then specifying a subsequent sequence of entities that can be reached from the staring point by traversing a relationship in the model. In many cases, ERMRest can figure out the relationship by model introspection and no additional information is required beyond the sequence to go from entity to entity.  ERMRest also lets you steer the navigation through the ER model, by telling it which relationship, or by specifying a subset of instances of a specific relationship to follow. 
 
 # API Functions
 
@@ -47,7 +51,6 @@ We will now describe the Deriva-py interface to ERMrest in detail.  However, the
 
 ## Connecting to an ERMRest Server
 
-
 ## Selecting Entity Attributes
 
 Describe select function.
@@ -56,18 +59,19 @@ Describe select function.
 
 Describe aliases
 
-# Identifying Entities with Group Expressions
-
-An ERMRest group expression allows you to identify a set of entities by enumerating a set of entity types and the desired relationships between those entities.  The resulting entity set is constructed by specifying the desired attributes from each entity.  
-
-A group expression behaves like a FROM clause in a SQL statement combined with a DISTINCT ON.
 
 # Identifying Entities With Path Expressions 
 
-ERMRest provides a method for identifying a specific set of entity by specifying that path from entity to entity. In many cases, ERMRest can figure out the relationship by model introspection and no additional information is required beyond the order to go from entity to entity.  ERMRest also lets you steer the navigation through the ER model, by telling it which relationship, or instances of a relationship to follow. In many instances a path expression can be a simpler and more intuitive way of navigating through a model to identify the desired entities then using a group expression.
+The simplest form of ERMRest query is one in which the final entity set in a path expression is returned.  This is called an _entity_ query.
+
+Another common requirement is to return an entity set that contains a subset of attributes in the final entity in a path.  This is called an _attribute_ query and is indicated by a 'select' member that lists a subset of the attributes of the final entity.  In this case, an attribute set is formed from the specified attributes, removing any duplicates.
+
+The final select can reference attributes from entities that appear along the path. If these only have a single value, then the results will be as expected.  However, if there are more than one value for these, it is important to remember that the set will be formed based on the attributes of the _last_ entity in the path and just one of the values of the other attributes will be used.  This can lead to unexpected results unless you construct your path carefully.
 
 Describe the idea of navigating an ERMRest path here.  .next()/.link()
 
-In path based navigation, unlike a join, order counts!!
-The final select operation operates on the _last_ entity in the path.  In practice, this means that the entity set is created using the identifying attributes for the last entity in the path.  
-The final select can reference attributes from entities that appear along the path. If these only have a single value, then the results will be as expected.  However, if there are more than one value for these, it is important to remember that the set will be formed based on the attributes of the _last_ entity in the path and just one of the values of the other attributes will be used.  This can lead to unexpected results unless you construct your path carefully.
+# Identifying Entities with Group Expressions
+
+The final type of ERMRest query is called an `attributegroup` query. Unlike a 'attribute' query, which always uses the attributes of the last specified entity to determine set membership, a `attributegroup` query allows one to specify attributes from different entities to be use to determine set membership.  So if we had A->B->select(A.foo,B.bar) we would return a set with one row for each unique value of A.foo, while A->B->group(A.foo,B.bar)->select(A.foo,B.bar) will return a set in with one row for each unique value of `A.foo,B.bar`
+
+A group expression behaves much like a FROM clause in a SQL statement combined with a DISTINCT ON in the SELECT clause.
