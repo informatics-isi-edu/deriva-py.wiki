@@ -22,13 +22,14 @@ works as well.
 
 ## ERMRest Resources
 
-All data is ERMRest is organized into a four level hierarchy.  At the top is a **catalogs** which is a container that holds all other data.  An ERMRest server may house multiple catalogs.  Each catalog is identified by a catalog number, which is an integer.
+All data is ERMRest is organized into a four level hierarchy.  At the top is a **catalog** which is a container that holds the ER model, all entity instances, and other related information.  An ERMRest server may house multiple catalogs.  Each catalog is identified by a catalog number, which is an integer.
 
-Each catalog can contain one or more **schema**. The schema describes a ER model.  Schema are namespaces and don't have to be self contained.  A relation can refer to entities in two different schema.
+Each catalog can contain one or more **schema**. The schema contains information that describe an ER model including: the types of entities, the attributes associated with each entity, which attributes describe relationships and other information.  Schemas allow us to organize entities within a catalog and provide modularity. 
 
 Within a schema, we can define one or more entities by identifying the entities name, and the set of attributes that as associated with the entity.  An entity definition is like a table in a SQL database, with columns being the attributes. We can refer to a specific entity within a schema using the notation `schema.entity`.
 
 Finally, an ERMRest model defines a set of relationships. Relationships in ERMRest are typically explicitly declared using __foreign_key__ declarations.  ERMRest uses these declarations to introspect the model and streamline navigation. 
+The endpoints for a relationship does not have to be contained in a single schema, and may refer to an entity in a different schema using the `schema.table` notation.
 
 ## Entity Sets
 
