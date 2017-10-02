@@ -86,7 +86,7 @@ We will now describe the Deriva-py interface to ERMrest in detail.  However, the
     # If a group parameter with a table alias is specified, that entityset is used to create the group.
     # If the group parameter is a column list, those attributes are used to define the set.
     # Any attributes specified by the group parameter are included in the entity set along with any additional values in the column-list
-    .select(group=column-list|entity-alias, column-list)  # If group is omitted, generate an attribute query.
+    .select(group=column-list|entity-alias, column-list) 
 
 
 ## Connecting to an ERMRest Server
